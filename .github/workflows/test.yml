@@ -36,7 +36,13 @@ jobs:
 
       - name: Run Forge tests
         run: |
-          forge test -vvv --no-match-test test_BrokenIntentionally
+          forge test -vvv
         id: test
+        env:
+          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}
+
+      - name: Run coverage
+        run: |
+          forge coverage --report summary
         env:
           MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}
