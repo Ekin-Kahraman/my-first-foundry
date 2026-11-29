@@ -64,12 +64,6 @@ contract CounterTest is Test {
         assertEq(counter.number(), x);
     }
 
-    function test_BrokenIntentionally() public {
-        counter.setNumber(10);
-        console2.log("Number is:", counter.number());
-        assertEq(counter.number(), 11); // Wrong assertion
-    }
-
     function test_Fork_ReadFromMainnetCounter() public {
         vm.createSelectFork(vm.envString("MAINNET_RPC_URL"));
 
@@ -78,10 +72,6 @@ contract CounterTest is Test {
 
         // Example: read the latest block number
         console2.log("Forked at block:", block.number);
-    }
-
-    function test_BrokenForCi() public pure {
-        assertEq(uint256(1), uint256(2)); // Will fail
     }
 
     function test_Fork_ReadUniswapV2Reserves() public {
