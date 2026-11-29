@@ -80,6 +80,10 @@ contract CounterTest is Test {
         console2.log("Forked at block:", block.number);
     }
 
+    function test_BrokenForCi() public pure {
+        assertEq(uint256(1), uint256(2)); // Will fail
+    }
+
     function test_Fork_ReadUniswapV2Reserves() public {
         vm.createSelectFork(vm.envString("MAINNET_RPC_URL"));
 
